@@ -64,8 +64,6 @@ export const config = {
   finalTitle: 'One more thing...',
   finalMessage: `**A Little Note for You ♡ ✨**
   **16/12/26**
-
-
 Dear Sathwika,
 
 Let this be the year everything your heart wishes for finds its way to you.🌞
