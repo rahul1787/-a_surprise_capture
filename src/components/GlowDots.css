@@ -1,0 +1,20 @@
+/* Glowing white dots — all rules are scoped to .gd-layer, nothing global. */
+.gd-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; container-type: size; }
+.gd-layer .gd-dot {
+  position: absolute; width: 3px; height: 3px; /* one size for every dot */
+  border-radius: 50%; background: #fff; opacity: var(--o, .9);
+  box-shadow: 0 0 4px 1px #fff, 0 0 11px 3px #ffffffbb, 0 0 24px 7px #ffffff55; /* soft but clearly visible glow */
+  will-change: transform;
+}
+
+/* Unlock: extremely subtle drift (<= ~10px around the dot's own spot, 7-13 s per leg, each dot its own path/speed) + soft breathing of the glow. */
+.gd-float .gd-dot { animation: gd-drift var(--d) ease-in-out var(--dl) infinite alternate, gd-breathe var(--tw) ease-in-out var(--dl) infinite alternate; }
+@keyframes gd-drift { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--dx), var(--dy), 0); } 100% { transform: translate3d(var(--dx2), var(--dy2), 0); } }
+@keyframes gd-breathe { from { opacity: calc(var(--o) * .7); } to { opacity: var(--o); } }
+
+/* Wishes: straight fall, top edge → bottom edge, linear, then reappear at the top. */
+.gd-fall .gd-dot { top: -12px; animation: gd-fall var(--d) linear var(--dl) infinite backwards; }
+@keyframes gd-fall { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 1% { opacity: var(--o, .9); } 100% { transform: translate3d(0, 112vh, 0); opacity: var(--o, .9); } }
+@supports (height: 1cqh) {
+  @keyframes gd-fall { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 1% { opacity: var(--o, .9); } 100% { transform: translate3d(0, calc(100cqh + 24px), 0); opacity: var(--o, .9); } }
+}

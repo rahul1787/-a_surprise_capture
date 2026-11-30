@@ -1,0 +1,32 @@
+/* PIN unlock background: twinkling stars only. All rules are scoped to .ut. */
+.ut { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+
+/* Warm glow that breathes slowly on the left */
+.ut-blob { position: absolute; left: 14%; top: 44%; width: 42vmin; height: 42vmin; margin: -21vmin 0 0 -6vmin; border-radius: 50%; background: radial-gradient(closest-side, #E7C98A33, #B58A481a 55%, transparent); animation: ut-breathe 7s ease-in-out infinite alternate; }
+@keyframes ut-breathe { from { transform: scale(.92); opacity: .7; } to { transform: scale(1.1); opacity: 1; } }
+
+/* Gold / ivory sparkles that twinkle and drift */
+.ut-sp { position: absolute; width: var(--s); height: var(--s); transform: translate(-50%, -50%); filter: drop-shadow(0 0 7px var(--c)); animation: ut-drift var(--d) ease-in-out var(--dl) infinite alternate; }
+.ut-sp svg { width: 100%; height: 100%; display: block; fill: var(--c); }
+@keyframes ut-drift { from { opacity: .35; transform: translate(-50%, -50%) scale(.75) rotate(0); } to { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(25deg); } }
+
+/* Gold dust rising slowly */
+.ut-dust { position: absolute; bottom: -12px; width: var(--w); height: var(--w); border-radius: 50%; background: #F6DDB0; box-shadow: 0 0 8px 1px #E7C98Aaa; opacity: 0; animation: ut-rise var(--t) linear var(--dl) infinite; }
+@keyframes ut-rise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .85; } 85% { opacity: .5; } 100% { transform: translate(var(--x), -108vh); opacity: 0; } }
+
+/* Background stars (fixed positions, only brightness / glow change) */
+.ut-star { position: absolute; border-radius: 50%; background: #fff; opacity: var(--lo); animation: ut-star var(--d) ease-in-out var(--dl) infinite alternate; }
+.ut-tiny { box-shadow: 0 0 2px #ffffffaa; }
+.ut-glow { box-shadow: 0 0 4px 1px #fff, 0 0 12px 3px #ffffff77; }
+.ut-spark { border-radius: 0; background: #fff; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); filter: drop-shadow(0 0 4px #ffffffcc); }
+.ut-gold { background: #f3d08a; }
+.ut-gold.ut-tiny { box-shadow: 0 0 3px #f3d08acc; }
+.ut-gold.ut-glow { box-shadow: 0 0 4px 1px #f3d08a, 0 0 12px 3px #e7c98a77; }
+.ut-gold.ut-spark { filter: drop-shadow(0 0 4px #f0c870cc); }
+@keyframes ut-star { from { opacity: var(--lo); } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ut *, .ut-star { animation: none !important; }
+  .ut-star, .ut-sp { opacity: .75; }
+  .ut-dust { display: none; }
+}

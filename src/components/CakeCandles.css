@@ -1,0 +1,7 @@
+/* candles sit on the cake photo, under the flame canvas. Each one drops onto the frosting from above and settles with a small
+   spring bounce (same feel as the earlier version: spring, stiffness 90 / damping 11). */
+.cake-candles { position: absolute; inset: 0; pointer-events: none; transition: filter .9s ease; }
+.cake-candle { position: absolute; display: block; opacity: 0; transform: translateY(-90%); will-change: transform, opacity;
+  transition: opacity .35s ease-out, transform .9s cubic-bezier(.3, 1.5, .5, 1); user-select: none; -webkit-user-drag: none; }
+.cake-candle.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .cake-candle { transition: none; transform: none; } }

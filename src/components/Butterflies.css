@@ -1,0 +1,28 @@
+/* Wishes-screen butterflies. Stacking inside .reveal: dots z1, BACK butterflies z1 (after dots), text z2, button z3, FRONT butterflies z4. */
+.bf-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bf-back { z-index: 1; }
+.bf-front { z-index: 4; }
+.bf-layer .bf {
+  position: absolute; left: 0; top: 0; width: var(--bf-w, 110px); height: calc(var(--bf-w, 110px) * .68);
+  transform: translate3d(-999px, -999px, 0); will-change: transform;
+}
+
+/* Wing flapping: independent infinite animation on the wing images. Each half folds toward the body axis (image centre). */
+.bf-flap { position: relative; width: 100%; height: 100%; }
+.bf-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.bf-wl, .bf-wr {
+  transform-origin: 50% 50%;
+  animation: bf-wing var(--fd, .44s) cubic-bezier(.45, .05, .55, .95) var(--fp, 0s) infinite alternate;
+  will-change: transform;
+}
+.bf-wl { clip-path: inset(0 50% 0 0); }
+.bf-wr { clip-path: inset(0 0 0 50%); }
+.bf-body { clip-path: inset(0 45% 0 45%); }
+@keyframes bf-wing {
+  from { transform: scaleX(1) scaleY(1); }
+  to   { transform: scaleX(var(--amp, .2)) scaleY(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf-layer { --amp: .72; }
+  .bf-wl, .bf-wr { animation-duration: 1.8s; }
+}
